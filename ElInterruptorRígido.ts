@@ -1,10 +1,10 @@
-interface DispositivoConectable {
+export interface DispositivoConectable {
     encender(): void;
     apagar(): void;
 }
 
 
-class BombillaTradicional implements DispositivoConectable {
+export class BombillaTradicional implements DispositivoConectable {
     encender() { 
         console.log("Bombilla tradicional encendida... consumiendo mucha energía."); 
     }
@@ -13,7 +13,7 @@ class BombillaTradicional implements DispositivoConectable {
     }
 }
 
-class Ventilador implements DispositivoConectable {
+export class Ventilador implements DispositivoConectable {
     encender() { 
         console.log("Ventilador encendido... refrescando el ambiente."); 
     }
@@ -23,7 +23,7 @@ class Ventilador implements DispositivoConectable {
 }
 
 // 3. El Interruptor (Switch) ahora DEPENDE de la abstracción e INYECTA la dependencia
-class Interruptor {
+export class Interruptor {
     // Dependemos de la interfaz, no de algo concreto
     private dispositivo: DispositivoConectable;
 

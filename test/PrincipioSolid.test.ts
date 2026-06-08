@@ -1,7 +1,7 @@
 // Importás tus clases e interfaces desde tus archivos correspondientes
-import { Interruptor, BombillaTradicional } from './El Interruptor Rígido';
-import { DocumentoWord, DocumentoPDFProtegido } from './El Procesador de Documentos Rebelde';
-import { ServicioPedido, Pedido } from './ElSistemaDeEnviosTodopoderoso';
+import { Interruptor, BombillaTradicional } from '../ElInterruptorRígido';
+import { DocumentoWord, DocumentoPDFProtegido } from '../ElProcesadorDeDocumentosRebelde';
+import { ServicioPedido, Pedido } from '../ElSistemaDeEnvíosTodopoderoso';
 
 describe('Validación de Principios SOLID', () => {
 

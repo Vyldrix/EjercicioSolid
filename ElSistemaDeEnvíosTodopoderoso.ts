@@ -1,21 +1,21 @@
 // EJERCICIO 1: RESPONSABILIDAD ÚNICA (SRP)
-class Pedido {
+export class Pedido {
     constructor(public id: string, public montoTotal: number) {}
 }
 
 // 1. MÓDULO DE ENVÍOS
-interface CalculadorEnvio {
+export interface CalculadorEnvio {
     calcular(metodoEnvio: string): number;
 }
 
 // Separamos las responsabilidades en clases dedicadas (Por si se debe calcular desde apis externas, o con lógica compleja)
-class EnvioEstandar implements CalculadorEnvio {
+export class EnvioEstandar implements CalculadorEnvio {
     calcular(metodo: string): number {
         return 10; // Lógica simple fija
     }
 }
 
-class EnvioExpress implements CalculadorEnvio {
+export class EnvioExpress implements CalculadorEnvio {
     calcular(metodo: string): number {
         // Lógica compleja: Llamar a una API externa, calcular distancia, etc.
         return 25; 
@@ -23,43 +23,43 @@ class EnvioExpress implements CalculadorEnvio {
 }
 
 // 2. MÓDULO DE PAGOS
-interface ProcesadorPago {
+export interface ProcesadorPago {
     procesar(monto: number, tipoPago: string): void;
 }
 
-class PagoPaypal implements ProcesadorPago {
+export class PagoPaypal implements ProcesadorPago {
     procesar(monto: number, tipoPago: string): void {
             console.log(`Procesando pago de $${monto} vía PayPal...`);
     }
 }
 
 // nueva clase para MercadoPago
-class PagoMercadoPago implements ProcesadorPago {
+export class PagoMercadoPago implements ProcesadorPago {
     procesar(monto: number, tipoPago: string): void {
         console.log(`Procesando pago de $${monto} vía MercadoPago...`);
     }
 }
 
 // 3. MÓDULO DE NOTIFICACIONES
-interface ServicioNotificacion {
+export interface ServicioNotificacion {
     enviar(pedidoId: string): void;
 }
 
-class NotificacionPorEmail implements ServicioNotificacion {
+export class NotificacionPorEmail implements ServicioNotificacion {
     enviar(pedidoId: string): void {
         console.log(`Email enviado: Su pedido ${pedidoId} ha sido procesado.`);
     }
 }
 
 // nueva clase para notificaciones por SMS
-class NotificacionPorSMS implements ServicioNotificacion {
+export class NotificacionPorSMS implements ServicioNotificacion {
     enviar(pedidoId: string): void {
         console.log(`SMS enviado: Su pedido ${pedidoId} ha sido procesado.`);
     }
 }
 
 // 4. EL ORQUESTADOR (ServicioPedido)
-class ServicioPedido {
+export class ServicioPedido {
     // Recibimos las herramientas que necesitamos por el constructor
     constructor(
         private calculadorEnvio: CalculadorEnvio,

@@ -36,27 +36,27 @@ class DocumentoPDFProtegido implements GestorDocumentoPDFprotegido {
 
 // SOLUCIÓN CORRECTA: Interfaces ultra-específicas por acción (me la dio el chat)
 // Interfaces ultra-específicas por acción
-interface Abrible {
+export interface Abrible {
     abrir(): void;
 }
 
-interface Editable {
+export interface Editable {
     editar(): void;
 }
 
-interface Guardable {
+export interface Guardable {
     guardar(): void;
 }
 
 // Ahora tus clases "componen" su comportamiento combinando interfaces
 
-class DocumentoWord implements Abrible, Editable, Guardable {
+export class DocumentoWord implements Abrible, Editable, Guardable {
     abrir() { console.log("Abriendo documento Word..."); }
     editar() { console.log("Editando texto..."); }
     guardar() { console.log("Guardando cambios en disco..."); }
 }
 
 // El PDF protegido SOLO implementa lo que sabe hacer
-class DocumentoPDFProtegido implements Abrible {
+export class DocumentoPDFProtegido implements Abrible {
     abrir() { console.log("Abriendo PDF protegido..."); }
 }
